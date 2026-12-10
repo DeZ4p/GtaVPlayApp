@@ -13,3 +13,21 @@ publish-sc/
 publish-fd/
 publish-*/
 installer/*.exe
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build output
+publish*/
+node_modules/
+__pycache__/
+*.pdb
+*.cache
+
+# Local / temp
+*.log
+*.bak
+*.tmp
+.env

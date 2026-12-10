@@ -1,0 +1,24 @@
+# ═══════════════════════════════════════════════════════════════
+# File        : .gitattributes
+# Description : Keep line endings stable across Windows and Linux checkouts.
+# Author      : DeZ4p | https://t.me/DeZ4p | https://github.com/DeZ4p | babak.inj3ct0r@gmail.com
+# ═══════════════════════════════════════════════════════════════
+* text=auto eol=lf
+
+*.bat      text eol=crlf
+*.cmd      text eol=crlf
+*.ps1      text eol=crlf
+*.nsi      text eol=crlf
+
+*.png      binary
+*.jpg      binary
+*.jpeg     binary
+*.gif      binary
+*.ico      binary
+*.webp     binary
+*.ttf      binary
+*.otf      binary
+*.zip      binary
+*.exe      binary
+*.dll      binary
+*.pdf      binary
