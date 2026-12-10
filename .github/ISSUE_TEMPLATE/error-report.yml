@@ -1,0 +1,51 @@
+name: "GTA V error / game will not start"
+description: "Error Code 0, the game closes instantly, or GTA Online will not connect"
+title: "[ERROR] GTA V <error code or sentence> on Windows <version>"
+labels: ["bug", "error-code-0"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Fill this in and the fix is usually one reply away.
+        Persian or English — both are fine. / فارسی یا انگلیسی، هر کدام راحت‌تر است.
+  - type: input
+    id: error
+    attributes:
+      label: Exact error text or code
+      placeholder: "Error Code 0 / the game closes after the splash / unable to connect to Rockstar services"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where does it fail?
+      options:
+        - The launcher shows an error before starting the game
+        - The game starts and closes immediately
+        - The game runs but GTA Online will not connect
+        - The clock is not restored after the game closes
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2 x64"
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: "In the app: Settings → Copy diagnostics → paste here. Remove anything personal."
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did right before it failed
+      placeholder: "Opened the app, set the path to PlayGTAV.exe, pressed Launch game…"
+    validations:
+      required: true

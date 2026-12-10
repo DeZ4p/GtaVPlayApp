@@ -1,0 +1,58 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     File        : GtaVPlayApp.csproj (.csproj)
+     Description : WPF project file — Persian GTA V launcher targeting net10.0-windows.
+     Author      : DeZ4p
+     Telegram    : https://t.me/DeZ4p
+     GitHub      : https://github.com/DeZ4p
+     Email       : babak.inj3ct0r@gmail.com
+     ═══════════════════════════════════════════════════════════════ -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- WinForms is referenced only for the tray icon (NotifyIcon). -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>GtaVPlayApp</RootNamespace>
+    <AssemblyName>GtaVPlayApp</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>GTA V Play App</Product>
+    <AssemblyTitle>GTA V Play App</AssemblyTitle>
+    <Company>DeZ4p</Company>
+    <Description>Persian GTA V launcher that manages the system date around game sessions.</Description>
+    <!-- Allows compiling this Windows-targeted project inside the Linux workspace. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!--
+      WFO0003 asks to move DPI settings out of app.manifest, but that manifest is the
+      WPF-side source of truth for PerMonitorV2 awareness; the WinForms part of this app
+      only hosts the tray icon and never renders DPI-sensitive UI.
+    -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      The WindowsForms SDK props inject global usings for System.Drawing and
+      System.Windows.Forms, which make Application/Brush/Color ambiguous in this
+      mixed WPF+WinForms project. Imports stay explicit instead.
+    -->
+    <Using Remove="System.Drawing" />
+    <Using Remove="System.Windows.Forms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Embedded runtime assets: Vazirmatn fonts, GTA V artwork, app icon. -->
+    <Resource Include="app.ico" />
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <Resource Include="Assets\Images\*.jpg" />
+  </ItemGroup>
+
+</Project>

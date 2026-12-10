@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📖 Fix my error (read this first)
+    url: https://github.com/DeZ4p/GtaVPlayApp/blob/main/docs/TROUBLESHOOTING.md
+    about: Error Code 0, game closes instantly, GTA Online will not connect — the symptom table solves most cases.
+  - name: ⬇ Download the latest release
+    url: https://github.com/DeZ4p/GtaVPlayApp/releases/latest
+    about: Installer and portable build for Windows 10/11.

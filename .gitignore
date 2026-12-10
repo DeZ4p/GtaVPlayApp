@@ -1,0 +1,15 @@
+# ═══════════════════════════════════════════════════════════════
+# File        : .gitignore (.gitignore)
+# Description : Ignores build outputs and IDE artifacts for the WPF launcher.
+# Author      : DeZ4p | https://t.me/DeZ4p | https://github.com/DeZ4p | babak.inj3ct0r@gmail.com
+# ═══════════════════════════════════════════════════════════════
+bin/
+obj/
+.vs/
+*.user
+*.suo
+publish/
+publish-sc/
+publish-fd/
+publish-*/
+installer/*.exe

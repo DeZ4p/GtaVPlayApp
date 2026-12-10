@@ -1,0 +1,64 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     File        : PanelHeaderBar.xaml (.xaml)
+     Description : Unified card header — flat band, icon chip, tinted gradient title, subtitle and actions slot.
+     Author      : DeZ4p
+     Telegram    : https://t.me/DeZ4p
+     GitHub      : https://github.com/DeZ4p
+     Email       : babak.inj3ct0r@gmail.com
+     ═══════════════════════════════════════════════════════════════ -->
+<UserControl x:Class="GtaVPlayApp.Controls.PanelHeaderBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root"
+             RenderOptions.ClearTypeHint="Enabled"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="ClearType">
+    <!-- Flat plate: no wash, no double rule — one surface, one hairline, one accent mark. -->
+    <Border CornerRadius="16,16,0,0"
+            Background="{DynamicResource PanelHeaderGradientBrush}"
+            BorderBrush="{DynamicResource CardBorderBrush}"
+            BorderThickness="0,0,0,1"
+            MinHeight="62">
+        <Grid Margin="16,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Icon chip: solid tint + hairline ring, glyph in the section hue -->
+            <Grid Grid.Column="0" Width="34" Height="34" VerticalAlignment="Center">
+                <Border CornerRadius="10" Background="{Binding Accent, ElementName=Root}" Opacity="0.16" />
+                <Border CornerRadius="10" BorderThickness="1"
+                        BorderBrush="{Binding Accent, ElementName=Root}" Opacity="0.30" />
+                <TextBlock Text="{Binding IconGlyph, ElementName=Root}"
+                           FontFamily="Segoe MDL2 Assets" FontSize="14"
+                           Foreground="{Binding Accent, ElementName=Root}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Grid>
+
+            <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Title, ElementName=Root}" FontSize="15" FontWeight="Bold"
+                           Foreground="{Binding TitleGradient, ElementName=Root}"
+                           TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding Subtitle, ElementName=Root}" FontSize="11" Margin="0,3,0,0"
+                           Foreground="{DynamicResource TextMutedBrush}"
+                           TextTrimming="CharacterEllipsis">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Visible" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Subtitle, ElementName=Root}" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </StackPanel>
+
+            <ContentPresenter Grid.Column="2" Content="{Binding Actions, ElementName=Root}"
+                              VerticalAlignment="Center" />
+        </Grid>
+    </Border>
+</UserControl>
